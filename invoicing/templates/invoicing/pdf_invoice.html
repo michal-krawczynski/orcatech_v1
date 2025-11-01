@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Faktura {{ invoice.number }}</title>
+
+  <!--–– PRO  STYL  –––––––––––––––––––––––––––––––––––––––––––-->
+  <style>
+    /* ----------  RESET  (wydruk) ---------- */
+    *        { box-sizing:border-box; }
+    html,body{ margin:0; padding:0; }
+    body     { font-family:"Inter",Helvetica,Arial,sans-serif;
+               font-size:12px; color:#1a1a1a; }
+
+    /* ----------  LAYOUT ---------- */
+    .wrapper      { width:100%; max-width:860px; margin:0 auto; padding:36px 48px; }
+    header,footer { width:100%; }
+    h1            { margin:0; font-size:26px; font-weight:700; color:#253858; }
+    .flex-2       { display:flex; gap:40px; }
+    .box          { background:#f8f9fb; border:1px solid #e2e6ee;
+                    border-radius:6px; padding:14px 18px; }
+
+    /* ----------  TYPO ---------- */
+    .title-sm     { font-weight:600; margin-bottom:6px; color:#4e596b; }
+    .text-muted   { color:#5e6e8c; }
+    strong        { font-weight:600; }
+
+    /* ----------  TABLE ---------- */
+    table         { width:100%; border-collapse:collapse; margin-top:18px; }
+    thead th      { background:#253858; color:#fff; padding:10px; font-weight:600;
+                    font-size:12px; }
+    tbody td      { border:1px solid #d7dbe7; padding:8px 10px; }
+    tbody td.num  { text-align:right; }
+    tbody td.mid  { text-align:center; }
+    tr:nth-child(even) td { background:#f4f6fa; }
+
+    /* ----------  SUMA ---------- */
+    .total-box    { margin-top:22px; text-align:right; font-size:14px; }
+    .total-label  { color:#253858; font-weight:700; }
+    .total-val    { font-size:20px; font-weight:700; color:#254ffd; }
+
+    /* ----------  LOGO ---------- */
+    .logo         { max-height:70px; }
+
+    /* ----------  FOOTER ---------- */
+    footer        { margin-top:60px; text-align:center; font-size:11px;
+                    color:#5e6e8c; letter-spacing:.25px; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!----- Nagłówek (logo + numer) ---------------------------->
+  <header class="flex-2" style="align-items:flex-start;">
+    {% if seller.logo_path %}
+      <img src="{{ seller.logo_path }}" class="logo" alt="Logo">
+    {% endif %}
+    <h1 style="margin-left:auto;">Faktura VAT<br>nr&nbsp;{{ invoice.number }}</h1>
+  </header>
+
+  <!----- Daty ----->
+  <section class="flex-2" style="margin-top:32px;">
+    <div style="flex:1">
+      <div class="title-sm">Data wystawienia</div>
+      <div class="box">{{ date_issue }}</div>
+    </div>
+    <div style="flex:1">
+      <div class="title-sm">Data sprzedaży</div>
+      <div class="box">{{ date_sale }}</div>
+    </div>
+  </section>
+
+  <!----- Sprzedawca / Nabywca ----->
+  <section class="flex-2" style="margin-top:26px;">
+    <div style="flex:1;">
+      <div class="title-sm">Sprzedawca</div>
+      <div class="box">
+        <strong>{{ seller.name }}</strong><br>
+        {{ seller.street }}, {{ seller.zip }} {{ seller.city }}<br>
+        NIP:&nbsp;{{ seller.nip }}<br>
+        IBAN:&nbsp;{{ seller.iban }}<br>
+        {{ seller.email }}{% if seller.phone %} • Tel:&nbsp;{{ seller.phone }}{% endif %}
+      </div>
+    </div>
+
+    <div style="flex:1;">
+      <div class="title-sm">Nabywca</div>
+      <div class="box">
+        <strong>{{ buyer.name }}</strong><br>
+        {{ buyer.street }}, {{ buyer.zip }} {{ buyer.city }}<br>
+        NIP:&nbsp;{{ buyer.nip }}{% if buyer.email %}<br>{{ buyer.email }}{% endif %}
+        {% if buyer.phone %} • Tel:&nbsp;{{ buyer.phone }}{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!----- Pozycje ----->
+  <table>
+    <thead>
+      <tr>
+        <th style="width:32px;">Lp</th>
+        <th>Nazwa towaru / usługi</th>
+        <th style="width:60px;">Ilość</th>
+        <th style="width:60px;">J.m.</th>
+        <th style="width:90px;">Cena netto</th>
+        <th style="width:60px;">VAT&nbsp;%</th>
+        <th style="width:90px;">Kwota&nbsp;VAT</th>
+        <th style="width:100px;">Brutto</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for it in items %}
+      <tr>
+        <td class="mid">{{ forloop.counter }}</td>
+        <td>{{ it.description }}</td>
+        <td class="mid">{{ it.qty }}</td>
+        <td class="mid">szt.</td>
+        <td class="num">{{ it.unit_net|floatformat:2 }} zł</td>
+        <td class="mid">{{ it.vat_rate|floatformat:0 }} %</td>
+        <td class="num">{{ it.line_vat|floatformat:2 }} zł</td>
+        <td class="num">{{ it.line_net|add:it.line_vat|floatformat:2 }} zł</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!----- Suma ----->
+  <div class="total-box">
+    <span class="total-label">Do zapłaty:&nbsp;</span>
+    <span class="total-val">{{ total_brutto|floatformat:2 }}&nbsp;zł</span>
+  </div>
+
+  <!----- Stopka ----->
+  <footer>
+    Faktura wygenerowana elektronicznie – nie wymaga podpisu ani pieczęci.
+  </footer>
+</div>
+</body>
+</html>

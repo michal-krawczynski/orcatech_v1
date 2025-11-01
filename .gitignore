@@ -1,0 +1,6 @@
+/venv
+static
+media
+.env
+*workspace.xml
+*.json

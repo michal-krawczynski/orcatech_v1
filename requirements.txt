@@ -1,0 +1,52 @@
+# Django
+Django>=4.2,<5.0
+
+asgiref==3.7.2
+certifi==2024.2.2
+cffi==1.16.0
+charset-normalizer==3.3.2
+cryptography==42.0.5
+django-oauth-toolkit==2.3.0
+djangorestframework==3.15.1
+djangorestframework-simplejwt==5.5.0
+djangorestframework-simplejwt[crypto]==5.5.0
+httplib2==0.22.0
+idna==3.7
+jwcrypto==1.5.6
+oauthlib==3.2.2
+pycparser==2.22
+PyJWT==2.8.0
+pyparsing==3.1.2
+pytz==2024.1
+requests==2.31.0
+sqlparse==0.4.4
+typing_extensions==4.10.0
+tzdata==2024.1
+urllib3==2.2.1
+django-cors-headers==4.3.1
+psycopg==3.1.18
+pillow==10.3.0
+django-recaptcha==4.0.0
+django-jazzmin==3.0.0
+treepoem==3.25.0
+python-decouple==3.8
+django-filter==24.3
+# Celery
+celery[redis]>=5.2,<6.0
+# Celery Beat
+django-celery-beat>=2.5,<3.0
+# Redis
+redis>=4.0,<5.0
+django-environ==0.11.2
+django-mptt==0.16.0
+django-redis>=5.0,<6.0
+django-extensions==3.2.3
+Werkzeug>=2.0.0
+pyOpenSSL==25.0.0
+bs4==0.0.2
+python-stdnum==2.1
+python-keycloak>=2.7
+lxml==6.0.0
+weasyprint==65.1
+drf-spectacular==0.28.0
+
